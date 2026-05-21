@@ -4,196 +4,312 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio</title>
+    <title>Akshay Kashyap | Software Engineer | AI, Embedded Systems, Data</title>
+    <meta name="description"
+        content="Portfolio of Akshay Kashyap, a software engineer and master's student building toward intelligent systems engineering across AI, embedded systems, data analytics, and scalable software.">
+    <meta name="author" content="Akshay Kashyap">
+    <meta property="og:title" content="Akshay Kashyap | Software Engineer | AI, Embedded Systems, Data">
+    <meta property="og:description"
+        content="Software engineer transitioning toward intelligent systems engineering combining AI, embedded systems, data analytics, and scalable software.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
     <script defer src="script.js"></script>
     <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
     <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-
 </head>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 
 <body>
-    <nav>
+    <nav class="site-nav">
+        <a href="#top" class="brand">Akshay Kashyap</a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch color theme">Light</button>
         <ul>
-            <li><a href="#About">About</a></li>
-            <li><a href="#Projects">Projects</a></li>
+            <li><a href="#about">About</a></li>
             <li><a href="#skills">Skills</a></li>
             <li><a href="#experience">Experience</a></li>
-            <li><a href="#achievements">Achievements</a></li>
+            <li><a href="#projects">Projects</a></li>
             <li><a href="#education">Education</a></li>
+            <li><a href="#interests">Domains</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
     </nav>
 
-    <header>
-        <!-- <button id="theme-toggle" class="theme-toggle">🌙</button> -->
-        <h1 class="headerclass">Welcome!!</h1>
+    <header id="top" class="hero">
+        <div class="hero-copy" data-aos="fade-up">
+            <p class="eyebrow">Software Engineer | Germany-based Master’s Student</p>
+            <h1 class="headerclass">Building intelligent systems with AI, embedded hardware, data, and scalable software.</h1>
+            <p class="header-subtitle">
+                Software engineer transitioning toward intelligent systems engineering, combining backend systems
+                experience with growing depth in TinyML, embedded devices, data analytics, and real-time processing.
+            </p>
+            <div class="hero-cta">
+                <a href="assets/Akshay_C_Kashyap_resume.pdf" class="resume-btn" download>Resume</a>
+                <a href="https://github.com/AkshayCK06" target="_blank" rel="noopener noreferrer" class="secondary-btn">GitHub</a>
+                <a href="https://www.linkedin.com/in/akshay-c-kashyap/" target="_blank" rel="noopener noreferrer" class="secondary-btn">LinkedIn</a>
+                <a href="#contact" class="secondary-btn">Contact</a>
+            </div>
+        </div>
+        <div class="hero-panel" data-aos="fade-left">
+            <div class="hero-card">
+                <p class="hero-card-label">Current focus</p>
+                <ul class="hero-highlights">
+                    <li>Embedded barcode detection on RP2040 with TensorFlow Lite Micro</li>
+                    <li>Master of Engineering in Business Intelligence and Data Analytics</li>
+                    <li>2 years of telecom software engineering with Java, Spring Boot, Kafka, SQL, and CI/CD</li>
+                </ul>
+            </div>
+        </div>
     </header>
 
-    <section id="About" data-aos="fade-up">
-        <h2>About Me</h2>
-        <div class = "profile-image">
-            <img src="assets/profile.jpeg" alt="Profile Picture">
+    <section id="about" data-aos="fade-up">
+        <div class="section-heading">
+            <p class="section-kicker">About</p>
+            <h2>Engineering systems that connect software, hardware, and data.</h2>
         </div>
-        
-        <p class = "aboutmetext">Hi! I'm Akshay C Kashyap, a passionate software engineer with expertise in full-stack development, cloud
-            infrastructure, and cybersecurity. I specialize in building scalable systems with a focus on performance
-            optimization, microservices, and real-time data processing. I'm always looking to learn and grow, and I
-            enjoy solving complex problems using cutting-edge technologies.</p>
-        <a href="assets/Akshay_C_Kashyap_resume.pdf" class="resume-btn" download>Download Resume</a>
-    </section>
-
-    <section id="Projects" data-aos="fade-up">
-        <h2>Projects</h2>
-
-        <!-- Java/Spring Boot focused projects at the top -->
-        <div class="project-card web">
-            <h3>🚀 Spring Boot Microservices on AWS</h3>
-            <p>Developed a series of Java Spring Boot microservices that were deployed and hosted on the AWS platform.
-                These microservices provided scalable and efficient solutions, integrating various AWS services like
-                EC2, RDS, and Lambda for seamless serverless operations and real-time data processing.</p>
-            <!-- <a href="https://github.com/your-username/spring-boot-microservices" target="_blank">View on GitHub</a> -->
+        <div class="about-grid">
+            <div class="profile-image">
+                <img src="assets/profile.jpeg" alt="Portrait of Akshay Kashyap">
+            </div>
+            <div class="about-copy">
+                <p class="aboutmetext">
+                    I am a software engineer based in Emden, Germany, currently pursuing a Master of Engineering in
+                    Business Intelligence and Data Analytics at Hochschule Emden/Leer. My background combines
+                    production software engineering with a growing focus on intelligent systems built at the
+                    intersection of AI, embedded platforms, and data-driven decision making.
+                </p>
+                <p class="aboutmetext">
+                    Over the last two years, I worked on telecom software systems using Java, Spring Boot,
+                    distributed backend services, SQL optimization, Kafka, Docker, and CI/CD workflows. That
+                    experience gave me a strong foundation in reliable system design, performance-aware engineering,
+                    and working within real production environments.
+                </p>
+                <p class="aboutmetext">
+                    I am now deliberately moving toward roles in AI/ML, embedded and edge systems, intelligent
+                    devices, real-time engineering, and data-centric software, with a practical hands-on mindset and
+                    a clear interest in building systems that work beyond the browser.
+                </p>
+            </div>
         </div>
-
-        <!-- Java/Spring Boot focused project -->
-        <div class="project-card web">
-            <h3>🔒 Image Encryption using Dynamic AES Algorithm</h3>
-            <p>Designed and analyzed an innovative image encryption system using a dynamic AES algorithm in Python. The
-                project featured a user-friendly web interface built with HTML/CSS, enabling seamless image uploads,
-                encryption, and decryption. Leveraged Google Colab for cloud execution to handle intensive computation
-                and improve performance.</p>
-            <!-- <a href="https://github.com/your-username/image-encryption-aes" target="_blank">View on GitHub</a> -->
-        </div>
-
-        <!-- Other Projects -->
-        <div class="project-card web">
-            <h3>📝 Simple Notes Website</h3>
-            <p>Developed a simple notes management website featuring login authentication and the ability to display and
-                organize personal notes. Built with HTML, CSS, Java, Spring Boot, and MySQL, this project showcases
-                secure user authentication and a clean, minimalist interface for note-taking.</p>
-            <!-- <a href="https://github.com/your-username/notes-website" target="_blank">View on GitHub</a> -->
-        </div>
-
-        <div class="project-card mobile">
-            <h3>📱 Cross-Platform App Development</h3>
-            <p>Designed and developed a dynamic web and mobile application using Flutter (Android, iOS), React, and
-                Express.js. This project allowed for real-time updates and dynamic content reloading, minimizing app
-                updates by leveraging JSON-based data and improving the overall user experience.</p>
-            <!-- <a href="https://github.com/your-username/cross-platform-app" target="_blank">View on GitHub</a> -->
-        </div>
-
     </section>
 
     <section id="skills" data-aos="fade-up">
-        <h2>Skills</h2>
+        <div class="section-heading">
+            <p class="section-kicker">Skills</p>
+            <h2>Core areas across software, data, AI, and embedded systems.</h2>
+        </div>
         <div class="skill-set">
             <div class="skill-item">
                 <h3>Programming</h3>
-                <p>Java, Python, C/C++, SQL, JavaScript, Dart</p>
+                <p>Java, Python, SQL, C/C++, JavaScript</p>
             </div>
             <div class="skill-item">
-                <h3>Frameworks</h3>
-                <p>Spring Boot, Express.js, Node.js, React, Flutter, gRPC</p>
+                <h3>Backend</h3>
+                <p>Spring Boot, REST APIs, Microservices, Kafka, Distributed Systems, Node.js basics</p>
             </div>
             <div class="skill-item">
-                <h3>Cloud & DevOps</h3>
-                <p>AWS (EC2, S3, Lambda, RDS, CloudWatch, IAM), Kubernetes, Docker, Terraform, Serverless</p>
+                <h3>AI / Data</h3>
+                <p>Machine Learning, Data Analytics, Pandas, NumPy, Scikit-learn, TensorFlow Lite Micro</p>
             </div>
             <div class="skill-item">
-                <h3>Databases</h3>
-                <p>MySQL, Oracle SQL (query optimization, schema design)</p>
+                <h3>Embedded / Systems</h3>
+                <p>RP2040, TinyML, Embedded Systems, Real-Time Processing, Hardware-Software Integration, Edge AI concepts</p>
             </div>
             <div class="skill-item">
-                <h3>Development Practices</h3>
-                <p>CI/CD, TDD, microservices, API security, Agile/Scrum</p>
+                <h3>DevOps / Cloud</h3>
+                <p>Docker, Kubernetes, Git, GitLab CI/CD, GitHub Actions, AWS basics</p>
             </div>
             <div class="skill-item">
-                <h3>Tools</h3>
-                <p>GitHub Actions, GitLab CI/CD, Apache Kafka, Redis, Prometheus, IntelliJ, VS Code, PyCharm</p>
-            </div>
-            <div class="skill-item">
-                <h3>Networking</h3>
-                <p>HTTPS, TCP/IP</p>
+                <h3>Security</h3>
+                <p>Penetration Testing, Vulnerability Assessment, Network Security basics</p>
             </div>
         </div>
     </section>
+
     <section id="experience" data-aos="fade-up">
-        <h2>Work Experience</h2>
+        <div class="section-heading">
+            <p class="section-kicker">Experience</p>
+            <h2>Early-career engineering experience with production software systems.</h2>
+        </div>
 
         <div class="experience-item">
-            <h3>Software Engineer at Tayana Mobility Technologies Private Limited</h3>
-            <p><strong>April 2023 – Present</strong></p>
-            <p><strong>Key Projects:</strong></p>
+            <div class="entry-header">
+                <h3>Software Engineer</h3>
+                <p>Tayana Mobility Technologies Pvt. Ltd. | Apr 2023 – Apr 2025</p>
+            </div>
             <ul>
-                <li><strong>Cable & Wireless Seychelles – 4G and Broadband Project:</strong> Designed & deployed
-                    high-performance Java microservices in an AWS cloud-native environment, optimized MySQL
-                    databases, and implemented Kafka-based event streaming.</li>
-                <li><strong>Bhutan Telecom – Self-Care Mobile Application Project:</strong> Led a team in designing
-                    a scalable microservices architecture for a telecom provider, established CI/CD pipelines, and
-                    developed secure REST APIs.</li>
+                <li>Built and maintained scalable backend services and microservices using Java and Spring Boot for telecom software systems.</li>
+                <li>Worked on production applications serving telecom business flows shaped by communication protocols and broadband, 4G, and 5G service environments, not just internal CRUD-style software.</li>
+                <li>Contributed to distributed backend integrations using REST APIs, Kafka, SQL databases, Docker, and CI/CD pipelines in structured engineering teams.</li>
+                <li>Improved SQL and database performance, supporting more efficient and reliable execution in production-grade systems.</li>
+                <li>Strengthened a foundation in scalable software, system integration, performance-focused engineering, and software delivery in domain-heavy environments.</li>
             </ul>
         </div>
 
         <div class="experience-item">
-            <h3>Cybersecurity Research Intern at SKILLSDA</h3>
-            <p><strong>2021 – 2022</strong></p>
-            <p><strong>Key Contributions:</strong></p>
+            <div class="entry-header">
+                <h3>Cybersecurity Research Intern</h3>
+                <p>Information Sharing and Analysis Centre / SKILLSDA | Oct 2021 – Apr 2022</p>
+            </div>
             <ul>
-                <li>Launched a cybersecurity awareness program, improving employee security knowledge by 40%.</li>
-                <li>Performed penetration testing and improved security posture for Indian aerospace industry
-                    websites (Air India, IndiGo, SpiceJet).</li>
-                <li>Conducted security testing for SQL Injection, Brute Force, and XSS vulnerabilities.</li>
-                <li>Ranked 53rd in a National Capture The Flag (CTF) competition: Specialized in cryptography and
-                    ethical hacking.</li>
-
+                <li>Conducted penetration testing and vulnerability assessment across web systems and common attack surfaces.</li>
+                <li>Built practical exposure to secure systems thinking, network security fundamentals, and structured security analysis.</li>
+                <li>Developed an engineering perspective that values reliability, risk awareness, and secure implementation alongside functionality.</li>
             </ul>
         </div>
     </section>
-    <section id="achievements" data-aos="fade-up">
-        <h2>Achievements</h2>
 
-        <ul>
-            <li><strong>Vice-Chair, IEEE Student Branch:</strong> Led a team of 50+ members in organizing tech
-                workshops and hackathons.</li>
-            <li><strong>Campus Ambassador, IEEE Xtreme 15.0:</strong> Promoted global coding competitions and
-                mentored students.</li>
-        </ul>
+    <section id="projects" data-aos="fade-up">
+        <div class="section-heading">
+            <p class="section-kicker">Projects</p>
+            <h2>Projects that reflect my direction toward intelligent and embedded systems.</h2>
+        </div>
+
+        <article class="project-card featured-project">
+            <div class="project-badge">Featured Project</div>
+            <h3>Embedded Barcode Detection System</h3>
+            <p class="project-subtitle">RP2040 | TensorFlow Lite Micro | TinyML | Embedded AI</p>
+            <p>
+                Built an embedded barcode detection system on RP2040, combining camera input, LCD output, and
+                TensorFlow Lite Micro inference to explore low-latency on-device intelligence on constrained
+                hardware.
+            </p>
+            <div class="project-points">
+                <p><strong>Problem:</strong> Run barcode detection directly on a microcontroller-based device without relying on cloud inference.</p>
+                <p><strong>Solution:</strong> Integrated hardware and software components, optimized the workflow for real-time processing, and applied TinyML concepts for edge inference.</p>
+                <p><strong>Outcome:</strong> A hands-on intelligent edge prototype that demonstrates my target direction across embedded systems, AI/ML, and hardware-software integration.</p>
+            </div>
+            <p class="project-tech">Python, C/C++, TensorFlow Lite Micro, RP2040, TinyML, Embedded Systems, Real-Time Processing</p>
+            <div class="project-links">
+                <a href="https://github.com/AkshayCK06" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <span class="project-note">Demo and repository link can be added here when published.</span>
+            </div>
+        </article>
+
+        <div class="project-grid">
+            <article class="project-card">
+                <h3>Image Encryption using Dynamic AES Algorithm</h3>
+                <p class="project-subtitle">Security | Algorithms | Python</p>
+                <p>
+                    Developed a Python-based image encryption workflow using AES-based logic to explore secure image
+                    processing and algorithmic problem solving.
+                </p>
+                <div class="project-points">
+                    <p><strong>Problem:</strong> Protect image data through practical encryption and decryption workflows.</p>
+                    <p><strong>Solution:</strong> Implemented encryption logic and processing flows in Python with a focus on correctness and security-oriented thinking.</p>
+                    <p><strong>Outcome:</strong> A project that reflects interest in cryptography, applied algorithms, and secure systems design.</p>
+                </div>
+                <p class="project-tech">Python, AES, NumPy, Cryptography</p>
+                <div class="project-links">
+                    <a href="https://github.com/AkshayCK06" target="_blank" rel="noopener noreferrer">GitHub</a>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <h3>Scalable Telecom Backend Engineering</h3>
+                <p class="project-subtitle">Professional Engineering Work</p>
+                <p>
+                    Applied backend and integration engineering skills across telecom software systems shaped by
+                    distributed services, API integrations, communication-domain requirements, and production support.
+                </p>
+                <div class="project-points">
+                    <p><strong>Problem:</strong> Support telecom applications that require reliable software behavior in complex operational environments.</p>
+                    <p><strong>Solution:</strong> Built and improved Spring Boot services, REST integrations, SQL workflows, Kafka-based processing, and deployment pipelines.</p>
+                    <p><strong>Outcome:</strong> Strengthened experience in scalable software systems and domain-aware engineering for large service platforms.</p>
+                </div>
+                <p class="project-tech">Java, Spring Boot, REST APIs, Kafka, SQL, Docker, CI/CD, Distributed Systems</p>
+            </article>
+        </div>
     </section>
 
     <section id="education" data-aos="fade-up">
-        <h2>Education</h2>
-        <div class="education-item">
-            <h3>Bachelor of Engineering in Electronics and Communications</h3>
-            <p><strong>K S School of Engineering and Management</strong></p>
-            <p><strong>Graduation:</strong> August 2022</p>
+        <div class="section-heading">
+            <p class="section-kicker">Education</p>
+            <h2>Academic foundation across electronics, analytics, and software systems.</h2>
+        </div>
+        <div class="education-grid">
+            <div class="education-item">
+                <div class="entry-header">
+                    <h3>Master of Engineering in Business Intelligence and Data Analytics</h3>
+                    <p>Hochschule Emden/Leer | Emden, Germany</p>
+                </div>
+            </div>
+            <div class="education-item">
+                <div class="entry-header">
+                    <h3>Bachelor of Engineering in Electronics and Communication</h3>
+                    <p>K S School of Engineering and Management | India</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="interests" data-aos="fade-up">
+        <div class="section-heading">
+            <p class="section-kicker">Target Domains</p>
+            <h2>Areas I want to keep building toward.</h2>
+        </div>
+        <div class="interest-tags">
+            <span>AI/ML</span>
+            <span>Embedded Systems</span>
+            <span>Intelligent Edge Devices</span>
+            <span>Robotics</span>
+            <span>Data Science</span>
+            <span>Real-Time Systems</span>
+            <span>Industrial Automation</span>
+            <span>Data-Driven Applications</span>
+            <span>Scalable Software Systems</span>
         </div>
     </section>
 
     <section id="contact" data-aos="fade-up">
-        <h2>Contact</h2>
-        <p>Email: akshayckashyap@gmail.com</p>
+        <div class="section-heading">
+            <p class="section-kicker">Contact</p>
+            <h2>Open to internships, working student roles, and graduate engineering opportunities in Germany and Europe.</h2>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-card">
+                <p><strong>Email</strong></p>
+                <a href="mailto:akshayckashyap@gmail.com">akshayckashyap@gmail.com</a>
+            </div>
+            <div class="contact-card">
+                <p><strong>LinkedIn</strong></p>
+                <a href="https://www.linkedin.com/in/akshay-c-kashyap/" target="_blank" rel="noopener noreferrer">akshay-c-kashyap</a>
+            </div>
+            <div class="contact-card">
+                <p><strong>GitHub</strong></p>
+                <a href="https://github.com/AkshayCK06" target="_blank" rel="noopener noreferrer">AkshayCK06</a>
+            </div>
+            <div class="contact-card">
+                <p><strong>Location</strong></p>
+                <span>Emden, Germany</span>
+            </div>
+        </div>
         <div class="social-icons">
-            <a href="https://github.com/akshayck06" target="_blank">
+            <a href="https://github.com/AkshayCK06" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
                 <i class="fab fa-github"></i>
             </a>
-            <a href="tel:+91 7760882693">
-                <i class="fa-solid fa-phone"></i>
+            <a href="mailto:akshayckashyap@gmail.com" aria-label="Email address">
+                <i class="fa-solid fa-envelope"></i>
             </a>
-            <a href="http://www.linkedin.com/in/akshay-c-kashyap/" target="_blank">
+            <a href="https://www.linkedin.com/in/akshay-c-kashyap/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
                 <i class="fab fa-linkedin"></i>
             </a>
         </div>
 
-        <h2>Hit me up!!</h2>
         <form id="contact-form">
-            <input type="text" name="name" placeholder="Your Name" required>
-            <input type="email" name="email" placeholder="Your Email" required>
-            <textarea name="message" placeholder="Your Message" required></textarea>
+            <input type="text" name="name" placeholder="Your Name" aria-label="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" aria-label="Your Email" required>
+            <textarea name="message" placeholder="Your Message" aria-label="Your Message" required></textarea>
             <button type="submit">Send Message</button>
         </form>
-
     </section>
+
+    <footer class="site-footer">
+        <p>Akshay Kashyap | Software Engineer transitioning toward intelligent systems engineering.</p>
+    </footer>
 
 </body>
 
