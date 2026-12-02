@@ -1,5 +1,16 @@
+// Start at the top on reload unless the URL points to a section.
+if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
+}
+window.addEventListener("load", () => {
+    if (!window.location.hash) {
+        window.scrollTo(0, 0);
+    }
+});
+
 document.addEventListener("DOMContentLoaded", () => {
-    document.querySelectorAll("nav ul li a").forEach((anchor) => {
+    // Smooth-scroll every in-page link (nav, hero buttons, brand) without adding #section to the URL.
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
         anchor.addEventListener("click", (event) => {
             const href = anchor.getAttribute("href");
             if (!href || !href.startsWith("#")) {
@@ -13,6 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             event.preventDefault();
             target.scrollIntoView({ behavior: "smooth" });
+            history.replaceState(null, "", window.location.pathname + window.location.search);
         });
     });
 
