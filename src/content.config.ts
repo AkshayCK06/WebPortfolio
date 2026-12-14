@@ -11,6 +11,10 @@ const blog = defineCollection({
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
     tags: z.array(z.string()).default([]),
+    // Project = write-up of something I built. Learning = what I learned / explained. Notes = short thoughts.
+    category: z.enum(['Project', 'Learning', 'Notes']).default('Learning'),
+    // Optional: group posts into a numbered series, e.g. { name: "TinyML on the RP2040", part: 1 }
+    series: z.object({ name: z.string(), part: z.number().int().positive() }).optional(),
     // Drafts are visible in `npm run dev` only and never published.
     draft: z.boolean().default(false),
   }),

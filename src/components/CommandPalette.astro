@@ -1,0 +1,122 @@
+---
+import Icon from './Icon.astro';
+import { profile, links, projects } from '../data/site';
+import { getPosts } from '../lib/posts';
+import { url } from '../lib/url';
+
+const posts = await getPosts();
+type Item = { group: string; label: string; href?: string; action?: string; hint?: string; icon: any; external?: boolean };
+const items: Item[] = [
+  { group: 'Go to', label: 'About', href: url('#about'), icon: 'hash' },
+  { group: 'Go to', label: 'Experience', href: url('#work'), icon: 'hash' },
+  { group: 'Go to', label: 'Projects', href: url('#projects'), icon: 'hash' },
+  { group: 'Go to', label: 'Blog', href: url('blog/'), icon: 'file' },
+  { group: 'Go to', label: 'Contact', href: url('#contact'), icon: 'hash' },
+  ...posts.slice(0, 6).map((p) => ({ group: 'Posts', label: p.data.title, href: url(`blog/${p.id}/`), icon: 'file' as const })),
+  ...projects.map((p) => ({ group: 'Projects', label: p.title, href: url('#projects'), hint: p.category, icon: 'code' as const })),
+  { group: 'Actions', label: 'Copy email address', action: 'copy-email', icon: 'copy', hint: profile.email },
+  { group: 'Actions', label: 'Download résumé', href: url(profile.resume), icon: 'download' },
+  { group: 'Actions', label: 'Toggle light / dark', action: 'theme', icon: 'sun' },
+  { group: 'Links', label: 'LinkedIn', href: links.linkedin, icon: 'linkedin', external: true },
+  { group: 'Links', label: 'GitHub', href: links.github, icon: 'github', external: true },
+];
+const groups = [...new Set(items.map((i) => i.group))];
+---
+
+<dialog class="cmdk" data-cmdk aria-label="Quick navigation">
+  <input class="cmdk-input" type="text" placeholder="Search pages, posts, projects…" aria-label="Search" data-cmdk-input autocomplete="off" />
+  <div class="cmdk-list" role="listbox" data-cmdk-list>
+    {
+      groups.map((g) => (
+        <div data-cmdk-group>
+          <p class="cmdk-group mono">{g}</p>
+          {items
+            .filter((i) => i.group === g)
+            .map((i) =>
+              i.href ? (
+                <a
+                  class="cmdk-item"
+                  role="option"
+                  href={i.href}
+                  data-cmdk-item
+                  target={i.external ? '_blank' : undefined}
+                  rel={i.external ? 'noopener noreferrer' : undefined}
+                  download={i.icon === 'download' ? '' : undefined}
+                >
+                  <Icon name={i.icon} size={16} />
+                  {i.label}
+                  {i.hint && <span class="hint mono">{i.hint}</span>}
+                </a>
+              ) : (
+                <button class="cmdk-item" role="option" type="button" data-cmdk-item data-action={i.action}>
+                  <Icon name={i.icon} size={16} />
+                  {i.label}
+                  {i.hint && <span class="hint mono">{i.hint}</span>}
+                </button>
+              ),
+            )}
+        </div>
+      ))
+    }
+  </div>
+  <div class="cmdk-foot mono"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+</dialog>
+
+<script define:vars={{ email: profile.email }}>
+  const dlg = document.querySelector('[data-cmdk]');
+  const input = dlg.querySelector('[data-cmdk-input]');
+  const all = [...dlg.querySelectorAll('[data-cmdk-item]')];
+  let visible = all;
+  let index = 0;
+
+  const select = (i) => {
+    index = (i + visible.length) % visible.length;
+    all.forEach((el) => el.setAttribute('aria-selected', 'false'));
+    visible[index]?.setAttribute('aria-selected', 'true');
+    visible[index]?.scrollIntoView({ block: 'nearest' });
+  };
+  const filter = () => {
+    const q = input.value.trim().toLowerCase();
+    all.forEach((el) => (el.hidden = !!q && !el.textContent.toLowerCase().includes(q)));
+    dlg.querySelectorAll('[data-cmdk-group]').forEach((g) => {
+      g.hidden = !g.querySelector('[data-cmdk-item]:not([hidden])');
+    });
+    visible = all.filter((el) => !el.hidden);
+    select(0);
+  };
+  const open = () => {
+    input.value = '';
+    filter();
+    dlg.showModal();
+    input.focus();
+  };
+  const run = (el) => {
+    const action = el.dataset.action;
+    if (action === 'copy-email') navigator.clipboard?.writeText(email);
+    if (action === 'theme') document.querySelector('[data-theme-toggle]')?.click();
+    dlg.close();
+  };
+
+  document.querySelectorAll('[data-cmdk-open]').forEach((b) => b.addEventListener('click', open));
+  addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      dlg.open ? dlg.close() : open();
+    }
+  });
+  input.addEventListener('input', filter);
+  dlg.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') (e.preventDefault(), select(index + 1));
+    if (e.key === 'ArrowUp') (e.preventDefault(), select(index - 1));
+    if (e.key === 'Enter' && visible[index]) {
+      e.preventDefault();
+      visible[index].click();
+      if (!visible[index].dataset.action) dlg.close();
+    }
+  });
+  all.forEach((el) => {
+    el.addEventListener('mousemove', () => select(visible.indexOf(el)));
+    el.addEventListener('click', () => (el.dataset.action ? run(el) : dlg.close()));
+  });
+  dlg.addEventListener('click', (e) => e.target === dlg && dlg.close());
+</script>

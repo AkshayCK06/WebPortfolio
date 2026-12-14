@@ -34,7 +34,7 @@ export const getStaticPaths = (async () => {
 
 const fontDir = path.resolve('node_modules/@fontsource');
 const fonts = Promise.all([
-  fs.readFile(path.join(fontDir, 'instrument-serif/files/instrument-serif-latin-400-normal.woff')),
+  fs.readFile(path.join(fontDir, 'bricolage-grotesque/files/bricolage-grotesque-latin-700-normal.woff')),
   fs.readFile(path.join(fontDir, 'inter/files/inter-latin-400-normal.woff')),
   fs.readFile(path.join(fontDir, 'inter/files/inter-latin-600-normal.woff')),
 ]);
@@ -46,7 +46,7 @@ const h = (type: string, style: Record<string, unknown>, children?: unknown) => 
 
 export async function GET({ props }: APIContext) {
   const { kicker, title, footer } = props as Card;
-  const [serif, inter, interBold] = await fonts;
+  const [display, inter, interBold] = await fonts;
   const titleSize = title.length > 70 ? 64 : title.length > 40 ? 76 : 88;
 
   const tree = h(
@@ -63,23 +63,24 @@ export async function GET({ props }: APIContext) {
       paddingBottom: 84,
       paddingLeft: 80,
       paddingRight: 80,
-      background: '#f6f4ef',
-      color: '#16140f',
+      background: '#07080c',
+      backgroundImage: 'radial-gradient(circle at 85% 10%, rgba(255,107,74,0.35), transparent 45%), radial-gradient(circle at 0% 100%, rgba(92,225,230,0.18), transparent 45%)',
+      color: '#eceef4',
       fontFamily: 'Inter',
     },
     [
-      h('div', { position: 'absolute', left: 0, bottom: 0, width: 1200, height: 18, background: '#d9481f' }),
-      h('div', { display: 'flex', fontSize: 26, color: '#6b675e', letterSpacing: 1 }, kicker),
+      h('div', { position: 'absolute', left: 0, bottom: 0, width: 1200, height: 18, backgroundImage: 'linear-gradient(90deg, #ffb547, #ff6b4a, #ff8fa3)' }),
+      h('div', { display: 'flex', fontSize: 26, color: '#ffb547', letterSpacing: 1 }, kicker),
       h(
         'div',
         {
           display: 'flex',
           flexWrap: 'wrap',
           width: 1040,
-          fontFamily: 'Instrument Serif',
+          fontFamily: 'Bricolage',
           fontSize: titleSize,
           lineHeight: 1.05,
-          letterSpacing: -1,
+          letterSpacing: -2,
         },
         title,
       ),
@@ -90,13 +91,13 @@ export async function GET({ props }: APIContext) {
             display: 'flex',
             width: 64,
             height: 64,
-            borderRadius: 16,
-            background: '#16140f',
-            color: '#f6f4ef',
+            borderRadius: 32,
+            backgroundImage: 'linear-gradient(100deg, #ffb547, #ff6b4a)',
+            color: '#160d00',
             alignItems: 'center',
             justifyContent: 'center',
-            fontFamily: 'Instrument Serif',
-            fontSize: 34,
+            fontFamily: 'Bricolage',
+            fontSize: 26,
             marginRight: 20,
           },
           profile.initials,
@@ -110,7 +111,7 @@ export async function GET({ props }: APIContext) {
     width: 1200,
     height: 630,
     fonts: [
-      { name: 'Instrument Serif', data: serif, weight: 400, style: 'normal' },
+      { name: 'Bricolage', data: display, weight: 700, style: 'normal' },
       { name: 'Inter', data: inter, weight: 400, style: 'normal' },
       { name: 'Inter', data: interBold, weight: 600, style: 'normal' },
     ],

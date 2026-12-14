@@ -3,6 +3,10 @@ title: "Why my barcode model didn’t fit on the RP2040"
 description: "I trained a small CNN to find barcodes on a microcontroller. The model exported fine, then ran out of memory on the device. Here is what went wrong and what I would try next."
 pubDate: 2026-12-14
 tags: ["Embedded", "TinyML", "Machine Learning"]
+category: Project
+series:
+  name: "TinyML on the RP2040"
+  part: 1
 draft: true
 ---
 

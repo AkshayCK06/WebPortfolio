@@ -6,26 +6,36 @@ import Icon from './Icon.astro';
 
 interface Props {
   post: Post;
+  index?: number;
 }
-const { post } = Astro.props;
-const { title, description, pubDate, tags, draft } = post.data;
+const { post, index = 0 } = Astro.props;
+const { title, description, pubDate, tags, draft, category, series } = post.data;
+const searchText = [title, description, ...tags, series?.name ?? ''].join(' ').toLowerCase();
 ---
 
-<article class="post-row" data-reveal data-tags={tags.join('|')}>
-  <a href={url(`blog/${post.id}/`)} class="post-link">
+<article
+  class="card post-card"
+  data-glow
+  data-reveal
+  data-category={category}
+  data-search={searchText}
+  style={`--reveal-delay:${(index % 3) * 80}ms`}
+>
+  <a href={url(`blog/${post.id}/`)}>
     <div class="post-meta mono">
+      <span class:list={['pill', { 'pill-data': category === 'Learning' }]}>{category}</span>
       <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
-      <span aria-hidden="true">·</span>
-      <span>{readingTime(post.body)} min read</span>
+      <span>{readingTime(post.body)} min</span>
       {draft && <span class="draft-pill">Draft</span>}
     </div>
+    {series && <p class="mono muted">{series.name} · part {series.part}</p>}
     <h3 class="post-title">{title}</h3>
     <p class="post-desc">{description}</p>
     {tags.length > 0 && (
-      <ul class="tag-list" aria-label="Tags">
-        {tags.map((t) => <li class="tag">{t}</li>)}
+      <ul class="chip-list">
+        {tags.slice(0, 4).map((t) => <li class="chip">{t}</li>)}
       </ul>
     )}
-    <span class="post-arrow" aria-hidden="true"><Icon name="arrowUpRight" size={20} /></span>
+    <span class="post-cta">Read post <Icon name="arrow" size={14} /></span>
   </a>
 </article>
