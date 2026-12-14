@@ -35,7 +35,8 @@ const image = new URL(url(ogImage), Astro.site);
 const personLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
-  name: profile.name,
+  name: profile.fullName,
+  alternateName: profile.name,
   jobTitle: profile.role,
   url: new URL(url(), Astro.site).href,
   sameAs: [links.github, links.linkedin],
