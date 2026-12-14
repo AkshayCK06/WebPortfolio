@@ -81,6 +81,10 @@ export const experience: Experience[] = [
 ];
 
 export type Project = {
+  /** Picks the small animated drawing on the card: chip | route | bars | radar | lock */
+  visual: 'chip' | 'route' | 'bars' | 'radar' | 'lock';
+  /** A short headline number or fact shown on the card. */
+  metric?: string;
   title: string;
   category: 'Data & ML' | 'Embedded' | 'Security';
   context: string;
@@ -95,6 +99,8 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    visual: 'chip',
+    metric: 'INT8 · TFLite Micro',
     title: 'Embedded Barcode Detection on a Microcontroller',
     category: 'Embedded',
     context: 'Master’s project (Project T) · Hochschule Emden/Leer',
@@ -117,6 +123,8 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    visual: 'route',
+    metric: 'Local LLM · private data',
     title: 'Strava Data Dashboard with a Local LLM',
     category: 'Data & ML',
     context: 'Team project (2 people) · Hochschule Emden/Leer',
@@ -135,6 +143,8 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    visual: 'bars',
+    metric: 'R² 0.83',
     title: 'Flight Fare Prediction',
     category: 'Data & ML',
     context: 'Master’s project (Project B) · Hochschule Emden/Leer',
@@ -150,6 +160,8 @@ export const projects: Project[] = [
     tech: ['Python', 'Pandas', 'Scikit-learn', 'ARIMA'],
   },
   {
+    visual: 'radar',
+    metric: 'DAMA framework',
     title: 'Data Maturity Assessment Tool',
     category: 'Data & ML',
     context: 'Group project · Data Management module',
@@ -164,6 +176,8 @@ export const projects: Project[] = [
     tech: ['Google AI Studio', 'Prompt Engineering', 'DAMA-DMBOK'],
   },
   {
+    visual: 'lock',
+    metric: 'AES',
     title: 'Image Encryption with a Dynamic AES Algorithm',
     category: 'Security',
     context: 'Bachelor’s project',
@@ -174,6 +188,14 @@ export const projects: Project[] = [
     ],
     tech: ['Python', 'AES', 'NumPy', 'Cryptography'],
   },
+];
+
+// What you're doing right now. Shown in the "Now" panel. Update it every month or two.
+export const now = [
+  { label: 'Studying', text: 'M.Eng. Business Intelligence & Data Analytics, Hochschule Emden/Leer' },
+  { label: 'Working', text: 'Student Assistant at Hochschule Emden/Leer, supporting international students' },
+  { label: 'Building', text: 'TinyML on the RP2040 and data projects in Python' },
+  { label: 'Learning', text: 'German (A2 → B1)' },
 ];
 
 export const skills: { group: string; items: string[] }[] = [

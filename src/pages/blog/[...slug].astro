@@ -8,106 +8,137 @@ import { url } from '../../lib/url';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
-  return posts.map((post, i) => ({
-    params: { slug: post.id },
-    props: { post, newer: posts[i - 1], older: posts[i + 1] },
-  }));
+  return posts.map((post, i) => {
+    const series = post.data.series
+      ? posts
+          .filter((p) => p.data.series?.name === post.data.series!.name)
+          .sort((a, b) => a.data.series!.part - b.data.series!.part)
+      : [];
+    return { params: { slug: post.id }, props: { post, newer: posts[i - 1], older: posts[i + 1], series } };
+  });
 }
 
 interface Props {
   post: Post;
   newer?: Post;
   older?: Post;
+  series: Post[];
 }
-const { post, newer, older } = Astro.props;
-const { title, description, pubDate, updatedDate, tags, draft } = post.data;
-const { Content } = await render(post);
+const { post, newer, older, series } = Astro.props;
+const { title, description, pubDate, updatedDate, tags, draft, category } = post.data;
+const { Content, headings } = await render(post);
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 const shareLinkedIn = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(pageUrl)}`;
 ---
 
-<Base
-  title={title}
-  description={description}
-  ogImage={`og/${post.id}.png`}
-  type="article"
-  publishedTime={pubDate}
-  tags={tags}
->
+<Base title={title} description={description} ogImage={`og/${post.id}.png`} type="article" publishedTime={pubDate} tags={tags}>
   <div class="progress" aria-hidden="true"><span data-progress></span></div>
 
-  <article class="container article">
-    <header class="article-head">
-      <a class="text-link back" href={url('blog/')}>← All writing</a>
-      {draft && <p class="draft-banner mono">Draft: only visible in local preview, not published.</p>}
-      <div class="post-meta mono">
-        <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
-        <span aria-hidden="true">·</span>
-        <span>{readingTime(post.body)} min read</span>
-        {updatedDate && <span>· Updated {formatDate(updatedDate)}</span>}
-      </div>
-      <h1 class="display article-title">{title}</h1>
-      <p class="lead">{description}</p>
-      {tags.length > 0 && (
-        <ul class="tag-list">
-          {tags.map((t) => <li class="tag">{t}</li>)}
-        </ul>
-      )}
-    </header>
-
-    <div class="prose">
-      <Content />
-    </div>
-
-    <footer class="article-foot">
-      <div class="share">
-        <span class="mono muted">Share</span>
-        <a class="btn btn-ghost btn-small" href={shareLinkedIn} target="_blank" rel="noopener noreferrer">
-          <Icon name="linkedin" size={15} /> LinkedIn
-        </a>
-        <button class="btn btn-ghost btn-small copy-btn" type="button" data-copy="url">
-          <span class="copy-idle"><Icon name="link" size={15} /> Copy link</span>
-          <span class="copy-done"><Icon name="check" size={15} /> Copied</span>
-        </button>
-      </div>
-
-      <div class="author card">
-        <p class="brand-mark">{profile.initials}</p>
-        <div>
-          <p class="author-name">Written by {profile.name}</p>
-          <p class="muted">
-            Software engineer in Germany, working on backend, data and embedded AI.
-            <a href={url()}>See my work</a> or <a href={links.linkedin} target="_blank" rel="noopener noreferrer">connect on LinkedIn</a>.
-          </p>
+  <div class="container article-wrap">
+    <article>
+      <header class="article-head">
+        <a class="text-link back" href={url('blog/')}>← All posts</a>
+        {draft && <p class="draft-banner mono">Draft: only visible in local preview, not published.</p>}
+        <div class="post-meta mono">
+          <span class:list={['pill', { 'pill-data': category === 'Learning' }]}>{category}</span>
+          <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+          <span>{readingTime(post.body)} min read</span>
+          {updatedDate && <span>Updated {formatDate(updatedDate)}</span>}
         </div>
+        <h1 class="display article-title">{title}</h1>
+        <p class="lead">{description}</p>
+        {tags.length > 0 && (
+          <ul class="chip-list">
+            {tags.map((t) => <li class="chip">{t}</li>)}
+          </ul>
+        )}
+      </header>
+
+      {
+        series.length > 1 && (
+          <nav class="card series-box" aria-label="Series">
+            <p class="eyebrow"><span class="num">Series</span> {post.data.series!.name}</p>
+            <ol>
+              {series.map((p) => (
+                <li aria-current={p.id === post.id ? 'page' : undefined}>
+                  {p.id === post.id ? <span>{p.data.title}</span> : <a href={url(`blog/${p.id}/`)}>{p.data.title}</a>}
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )
+      }
+
+      <div class="prose" data-prose>
+        <Content />
       </div>
 
-      {(newer || older) && (
-        <nav class="post-nav" aria-label="More posts">
-          {older ? (
-            <a href={url(`blog/${older.id}/`)} class="card post-nav-link">
-              <span class="mono muted">← Older</span>
-              <span>{older.data.title}</span>
-            </a>
-          ) : <span />}
-          {newer && (
-            <a href={url(`blog/${newer.id}/`)} class="card post-nav-link post-nav-next">
-              <span class="mono muted">Newer →</span>
-              <span>{newer.data.title}</span>
-            </a>
-          )}
-        </nav>
-      )}
-    </footer>
-  </article>
+      <footer class="article-foot">
+        <div class="share">
+          <span class="mono muted">Share</span>
+          <a class="btn btn-ghost btn-small" href={shareLinkedIn} target="_blank" rel="noopener noreferrer">
+            <Icon name="linkedin" size={15} /> LinkedIn
+          </a>
+          <button class="btn btn-ghost btn-small copy-btn" type="button" data-copy="url">
+            <span class="copy-idle"><Icon name="link" size={15} /> Copy link</span>
+            <span class="copy-done"><Icon name="check" size={15} /> Copied</span>
+          </button>
+        </div>
+
+        <div class="card author">
+          <span class="brand-mark">{profile.initials}</span>
+          <div>
+            <p class="author-name">Written by {profile.name}</p>
+            <p class="muted">
+              Software engineer in Germany working on backend, data and embedded AI.
+              <a href={url()}>See my work</a> or <a href={links.linkedin} target="_blank" rel="noopener noreferrer">connect on LinkedIn</a>.
+            </p>
+          </div>
+        </div>
+
+        {(newer || older) && (
+          <nav class="post-nav" aria-label="More posts">
+            {older ? (
+              <a href={url(`blog/${older.id}/`)} class="card post-nav-link">
+                <span class="mono muted">← Older</span>
+                <span>{older.data.title}</span>
+              </a>
+            ) : <span />}
+            {newer && (
+              <a href={url(`blog/${newer.id}/`)} class="card post-nav-link post-nav-next">
+                <span class="mono muted">Newer →</span>
+                <span>{newer.data.title}</span>
+              </a>
+            )}
+          </nav>
+        )}
+      </footer>
+    </article>
+
+    {
+      toc.length > 1 && (
+        <aside class="toc" aria-label="On this page">
+          <p class="eyebrow">On this page</p>
+          <ol>
+            {toc.map((h) => (
+              <li class={`depth-${h.depth}`}>
+                <a href={`#${h.slug}`} data-toc={h.slug}>{h.text}</a>
+              </li>
+            ))}
+          </ol>
+        </aside>
+      )
+    }
+  </div>
 </Base>
 
 <script>
   const bar = document.querySelector<HTMLElement>('[data-progress]');
-  const article = document.querySelector<HTMLElement>('.prose');
-  if (bar && article) {
+  const prose = document.querySelector<HTMLElement>('[data-prose]');
+  if (bar && prose) {
     const update = () => {
-      const r = article.getBoundingClientRect();
+      const r = prose.getBoundingClientRect();
       const total = r.height - innerHeight;
       const p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 1;
       bar.style.transform = `scaleX(${p})`;
@@ -115,5 +146,25 @@ const shareLinkedIn = `https://www.linkedin.com/sharing/share-offsite/?url=${enc
     update();
     addEventListener('scroll', update, { passive: true });
     addEventListener('resize', update);
+  }
+
+  // Highlight the current heading in the table of contents
+  const tocLinks = document.querySelectorAll<HTMLAnchorElement>('[data-toc]');
+  if (tocLinks.length) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          tocLinks.forEach((l) =>
+            l.dataset.toc === e.target.id ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'),
+          );
+        }
+      },
+      { rootMargin: '-20% 0px -70% 0px' },
+    );
+    tocLinks.forEach((l) => {
+      const el = document.getElementById(l.dataset.toc!);
+      if (el) io.observe(el);
+    });
   }
 </script>

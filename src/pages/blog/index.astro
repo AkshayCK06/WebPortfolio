@@ -6,65 +6,91 @@ import { getPosts } from '../../lib/posts';
 import { url } from '../../lib/url';
 
 const posts = await getPosts();
-const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
+const categories = ['All', 'Project', 'Learning', 'Notes'];
 ---
 
 <Base
-  title="Writing"
-  description="Notes on backend engineering, data analytics, machine learning and embedded AI, from what I build and learn."
+  title="Blog"
+  description="Write-ups of what I build and learn: backend systems, data, machine learning and models on small devices."
   ogImage="og/blog.png"
 >
   <section class="container page-head">
-    <p class="kicker mono" data-reveal>Writing</p>
-    <h1 class="display page-title" data-reveal style="--reveal-delay:60ms">Notes from the workbench</h1>
-    <p class="lead" data-reveal style="--reveal-delay:120ms">
-      What I build, what breaks, and what I learn: backend systems, data, machine learning and models on small
-      devices.
+    <p class="eyebrow" data-reveal><span class="num">●</span> Blog</p>
+    <h1 class="display page-title" data-reveal style="--reveal-delay:80ms">
+      Notes from <span class="grad-text">the workbench.</span>
+    </h1>
+    <p class="lead" data-reveal style="--reveal-delay:160ms">
+      Project write-ups, things I’ve learned, and short notes: backend systems, data, machine learning and models on
+      small devices.
     </p>
-    <p data-reveal style="--reveal-delay:160ms">
+    <p data-reveal style="--reveal-delay:220ms; margin-top:1.25rem">
       <a class="text-link" href={url('rss.xml')}><Icon name="rss" size={16} /> Subscribe via RSS</a>
     </p>
   </section>
 
   <section class="container section-tight">
-    {
-      tags.length > 1 && (
-        <div class="filters" role="group" aria-label="Filter posts by tag" data-reveal>
-          <button type="button" class="filter" data-tag="" aria-pressed="true">All</button>
-          {tags.map((t) => (
-            <button type="button" class="filter" data-tag={t} aria-pressed="false">
-              {t}
+    <div class="blog-tools" data-reveal>
+      <div class="filters" role="group" aria-label="Filter by category">
+        {
+          categories.map((c, i) => (
+            <button type="button" class="filter" data-cat={c} aria-pressed={i === 0 ? 'true' : 'false'}>
+              {c}
             </button>
-          ))}
-        </div>
-      )
-    }
+          ))
+        }
+      </div>
+      <label class="search">
+        <Icon name="search" size={16} />
+        <input type="search" placeholder="Search posts…" aria-label="Search posts" data-search-input />
+      </label>
+    </div>
+
+    <p class="result-count mono" data-count aria-live="polite">{posts.length} {posts.length === 1 ? 'post' : 'posts'}</p>
 
     {
       posts.length > 0 ? (
-        <div class="post-list" data-post-list>
-          {posts.map((post) => (
-            <PostCard post={post} />
+        <div class="post-grid" data-post-list>
+          {posts.map((post, i) => (
+            <PostCard post={post} index={i} />
           ))}
         </div>
       ) : (
         <p class="empty">The first posts are on the way. Check back soon.</p>
       )
     }
+    <p class="empty" data-no-results hidden>No posts match that search.</p>
   </section>
 </Base>
 
 <script>
-  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-tag]');
-  const rows = document.querySelectorAll<HTMLElement>('[data-post-list] [data-tags]');
-  buttons.forEach((btn) =>
-    btn.addEventListener('click', () => {
-      const tag = btn.dataset.tag!;
-      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      rows.forEach((r) => {
-        r.hidden = !!tag && !r.dataset.tags!.split('|').includes(tag);
-        r.classList.add('is-visible');
-      });
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-post-list] [data-search]')];
+  const input = document.querySelector<HTMLInputElement>('[data-search-input]')!;
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-cat]');
+  const count = document.querySelector<HTMLElement>('[data-count]')!;
+  const none = document.querySelector<HTMLElement>('[data-no-results]')!;
+  let cat = 'All';
+
+  const apply = () => {
+    const q = input.value.trim().toLowerCase();
+    let shown = 0;
+    cards.forEach((c) => {
+      const ok = (cat === 'All' || c.dataset.category === cat) && (!q || c.dataset.search!.includes(q));
+      c.hidden = !ok;
+      if (ok) {
+        shown++;
+        c.classList.add('is-visible');
+      }
+    });
+    count.textContent = `${shown} ${shown === 1 ? 'post' : 'posts'}`;
+    none.hidden = shown > 0 || cards.length === 0;
+  };
+
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      cat = b.dataset.cat!;
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      apply();
     }),
   );
+  input.addEventListener('input', apply);
 </script>

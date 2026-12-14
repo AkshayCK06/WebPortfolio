@@ -12,14 +12,17 @@ npm run build      # production build into dist/
 
 ## Edit the portfolio
 
-All home-page content (experience, projects, skills, education, links) is in **`src/data/site.ts`**. Edit that file; you don't need to touch HTML.
+All home-page content (experience, projects, skills, education, the "Now" panel, links) is in **`src/data/site.ts`**. Update the `now` list every month or two. Edit that file; you don't need to touch HTML.
 
 ## Write and publish a blog post
 
 1. `npm run new-post -- "My post title"` creates `src/content/blog/my-post-title.md` as a draft.
-2. Write in Markdown. `npm run dev` shows drafts locally.
-3. When it's ready, set `draft: false`, then commit and push to `main`.
-4. About a minute later it is live at `/blog/my-post-title/`, with its own LinkedIn preview image, and it appears in the RSS feed.
+2. Fill in the frontmatter:
+   - `category`: `Project` (a write-up of something you built), `Learning` (something you learned or explain), or `Notes` (short thoughts).
+   - `series` (optional): `name` and `part`, to group posts into a numbered series. Posts in a series link to each other automatically.
+3. Write in Markdown. `## Headings` appear in the post's table of contents. `npm run dev` shows drafts locally.
+4. When it's ready, set `draft: false`, then commit and push to `main`.
+5. About a minute later it is live at `/blog/my-post-title/`, with its own LinkedIn preview image, and it appears in the RSS feed.
 
 You can also write a post entirely on GitHub.com: open `src/content/blog/`, choose **Add file → Create new file**, paste the frontmatter from an existing post, and commit.
 

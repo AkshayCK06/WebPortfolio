@@ -30,6 +30,10 @@ title: ${JSON.stringify(title)}
 description: "One or two sentences. This is the preview text on LinkedIn and on the blog list."
 pubDate: ${today}
 tags: []
+category: Learning   # Project | Learning | Notes
+# series:            # optional: group posts into a numbered series
+#   name: "Series name"
+#   part: 1
 draft: true
 ---
 
