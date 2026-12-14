@@ -15,7 +15,7 @@ export const profile = {
 };
 
 // Show the portrait in the hero? To change the photo, replace src/assets/portrait.png (any size, ideally portrait 4:5).
-export const showPortrait = true;
+export const showPortrait = false;
 
 export const links = {
   github: 'https://github.com/AkshayCK06',
