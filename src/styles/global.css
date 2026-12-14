@@ -795,10 +795,11 @@ kbd {
 }
 
 .hero-name {
+  padding-bottom: 0.08em; /* keeps the descenders (y, p) inside the gradient */
   font-size: clamp(3.2rem, 7vw, 6rem);
   line-height: 0.95;
   margin-bottom: 1.25rem;
-  background: linear-gradient(180deg, var(--text) 30%, color-mix(in srgb, var(--text) 55%, transparent));
+  background: var(--grad);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
