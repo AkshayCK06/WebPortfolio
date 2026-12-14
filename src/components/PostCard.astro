@@ -1,0 +1,31 @@
+---
+import type { Post } from '../lib/posts';
+import { formatDate, readingTime } from '../lib/posts';
+import { url } from '../lib/url';
+import Icon from './Icon.astro';
+
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+const { title, description, pubDate, tags, draft } = post.data;
+---
+
+<article class="post-row" data-reveal data-tags={tags.join('|')}>
+  <a href={url(`blog/${post.id}/`)} class="post-link">
+    <div class="post-meta mono">
+      <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+      <span aria-hidden="true">·</span>
+      <span>{readingTime(post.body)} min read</span>
+      {draft && <span class="draft-pill">Draft</span>}
+    </div>
+    <h3 class="post-title">{title}</h3>
+    <p class="post-desc">{description}</p>
+    {tags.length > 0 && (
+      <ul class="tag-list" aria-label="Tags">
+        {tags.map((t) => <li class="tag">{t}</li>)}
+      </ul>
+    )}
+    <span class="post-arrow" aria-hidden="true"><Icon name="arrowUpRight" size={20} /></span>
+  </a>
+</article>

@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+---
+
+<Base title="Page not found">
+  <section class="container page-head not-found">
+    <p class="kicker mono">404</p>
+    <h1 class="display page-title">This page doesn’t exist.</h1>
+    <p class="lead">The link may be old, or the post may have moved.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href={url()}>Go home</a>
+      <a class="btn btn-ghost" href={url('blog/')}>Read the blog</a>
+    </div>
+  </section>
+</Base>

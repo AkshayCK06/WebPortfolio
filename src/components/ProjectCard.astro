@@ -1,0 +1,57 @@
+---
+import Icon from './Icon.astro';
+import type { Project } from '../data/site';
+
+interface Props {
+  project: Project;
+  index: number;
+}
+const { project: p, index } = Astro.props;
+---
+
+<article
+  class:list={['card project-card', { 'is-featured': p.featured }]}
+  data-glow
+  data-reveal
+  data-category={p.category}
+  style={`--reveal-delay:${(index % 3) * 70}ms`}
+>
+  <div class="project-top">
+    <span class="mono project-cat">{p.category}</span>
+    {p.period && <span class="mono project-period">{p.period}</span>}
+  </div>
+  <h3 class="project-title">{p.title}</h3>
+  <p class="project-context">{p.context}</p>
+  <p class="project-summary">{p.summary}</p>
+
+  <details class="project-details">
+    <summary>
+      <span class="when-closed-text">How it works</span><span class="when-open-text">Hide details</span>
+    </summary>
+    <dl>
+      {
+        p.details.map((d) => (
+          <div>
+            <dt>{d.label}</dt>
+            <dd>{d.text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </details>
+
+  <ul class="tag-list" aria-label="Technologies">
+    {p.tech.map((t) => <li class="tag">{t}</li>)}
+  </ul>
+
+  <div class="project-footer">
+    {
+      p.repo && (
+        <a class="text-link" href={p.repo} target="_blank" rel="noopener noreferrer">
+          <Icon name="github" size={16} /> Source code <Icon name="arrowUpRight" size={14} />
+        </a>
+      )
+    }
+    {p.note && <span class="project-note">{p.note}</span>}
+  </div>
+</article>

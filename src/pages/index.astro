@@ -1,0 +1,268 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import PostCard from '../components/PostCard.astro';
+import portrait from '../assets/portrait.png';
+import { profile, links, stats, experience, projects, skills, education, about } from '../data/site';
+import { getPosts } from '../lib/posts';
+import { url } from '../lib/url';
+
+const posts = (await getPosts()).slice(0, 3);
+const categories = ['All', ...new Set(projects.map((p) => p.category))];
+---
+
+<Base>
+  <!-- Hero -->
+  <section class="hero container">
+    <div class="hero-copy">
+      <p class="status mono" data-reveal>
+        <span class="status-dot" aria-hidden="true"></span>
+        {profile.status}
+      </p>
+      <h1 class="display" data-reveal style="--reveal-delay:60ms">
+        Backend engineer, now building with <em>data</em> and <em>embedded&nbsp;AI</em>.
+      </h1>
+      <p class="lead" data-reveal style="--reveal-delay:120ms">
+        Two years building telecom microservices with Java, Spring Boot and Kafka. Now doing an M.Eng. in Business
+        Intelligence &amp; Data Analytics at Hochschule Emden/Leer, and putting machine learning on small devices.
+      </p>
+      <div class="hero-cta" data-reveal style="--reveal-delay:180ms">
+        <a class="btn btn-primary" href={url(profile.resume)} download>
+          <Icon name="download" size={17} /> Résumé
+        </a>
+        <a class="btn btn-ghost" href={url('blog/')}>Read my writing <Icon name="arrow" size={17} /></a>
+      </div>
+      <p class="hero-meta mono" data-reveal style="--reveal-delay:240ms">
+        <Icon name="pin" size={15} />
+        {profile.location} · open to relocating · {profile.languages}
+      </p>
+    </div>
+
+    <figure class="hero-portrait" data-reveal style="--reveal-delay:120ms">
+      <Image
+        src={portrait}
+        alt={`Portrait of ${profile.name}`}
+        widths={[320, 480, 640]}
+        sizes="(max-width: 860px) 60vw, 360px"
+        format="webp"
+        quality={80}
+        loading="eager"
+        fetchpriority="high"
+      />
+      <figcaption class="mono">
+        <span>{profile.name}</span>
+        <span>{profile.role}</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- Proof points -->
+  <section class="container" aria-label="Highlights">
+    <ul class="stats">
+      {
+        stats.map((s, i) => (
+          <li data-reveal style={`--reveal-delay:${i * 60}ms`}>
+            <span class="stat-value display">{s.value}</span>
+            <span class="stat-label">{s.label}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- Experience -->
+  <section id="work" class="section container">
+    <header class="section-head" data-reveal>
+      <p class="kicker mono"><span>01</span> Experience</p>
+      <h2 class="display section-title">Where I’ve worked</h2>
+    </header>
+
+    <ol class="timeline">
+      {
+        experience.map((job) => {
+          const visible = job.points.slice(0, 4);
+          const more = job.points.slice(4);
+          return (
+            <li class="timeline-item" data-reveal>
+              <div class="timeline-when mono">
+                <span>{job.period}</span>
+                {job.location && <span class="muted">{job.location}</span>}
+              </div>
+              <div class="timeline-body">
+                <h3>
+                  {job.role} <span class="at">at</span> {job.org}
+                </h3>
+                {job.summary && <p class="muted">{job.summary}</p>}
+                <ul class="bullets">
+                  {visible.map((p) => (
+                    <li>{p}</li>
+                  ))}
+                </ul>
+                {more.length > 0 && (
+                  <details class="more">
+                    <summary>
+                      <span class="when-closed-text">Show {more.length} more</span>
+                      <span class="when-open-text">Show less</span>
+                    </summary>
+                    <ul class="bullets">
+                      {more.map((p) => (
+                        <li>{p}</li>
+                      ))}
+                    </ul>
+                  </details>
+                )}
+                {job.tags && (
+                  <ul class="tag-list" aria-label="Technologies">
+                    {job.tags.map((t) => (
+                      <li class="tag">{t}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </li>
+          );
+        })
+      }
+    </ol>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="section container">
+    <header class="section-head section-head-row" data-reveal>
+      <div>
+        <p class="kicker mono"><span>02</span> Projects</p>
+        <h2 class="display section-title">Things I’ve built</h2>
+      </div>
+      <div class="filters" role="group" aria-label="Filter projects">
+        {
+          categories.map((c, i) => (
+            <button type="button" class="filter" data-filter={c} aria-pressed={i === 0 ? 'true' : 'false'}>
+              {c}
+            </button>
+          ))
+        }
+      </div>
+    </header>
+
+    <div class="project-grid" data-project-grid>
+      {projects.map((p, i) => <ProjectCard project={p} index={i} />)}
+    </div>
+  </section>
+
+  <!-- Writing -->
+  <section id="writing" class="section container">
+    <header class="section-head section-head-row" data-reveal>
+      <div>
+        <p class="kicker mono"><span>03</span> Writing</p>
+        <h2 class="display section-title">Notes from the workbench</h2>
+      </div>
+      <a class="text-link" href={url('blog/')}>All posts <Icon name="arrow" size={16} /></a>
+    </header>
+    {
+      posts.length > 0 ? (
+        <div class="post-list">
+          {posts.map((post) => (
+            <PostCard post={post} />
+          ))}
+        </div>
+      ) : (
+        <p class="empty" data-reveal>
+          First posts are on the way: write-ups of my embedded ML and data projects.
+        </p>
+      )
+    }
+  </section>
+
+  <!-- About -->
+  <section id="about" class="section container">
+    <header class="section-head" data-reveal>
+      <p class="kicker mono"><span>04</span> About</p>
+      <h2 class="display section-title">A little about me</h2>
+    </header>
+
+    <div class="about-grid">
+      <div class="about-text" data-reveal>
+        {about.map((p) => <p>{p}</p>)}
+      </div>
+
+      <div class="about-side">
+        <div class="card" data-reveal>
+          <h3 class="card-label mono">Education</h3>
+          <ul class="edu-list">
+            {
+              education.map((e) => (
+                <li>
+                  <p class="edu-degree">{e.degree}</p>
+                  <p class="muted">{e.school}</p>
+                  <p class="mono edu-period">{e.period}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="skills" data-reveal>
+      {
+        skills.map((g) => (
+          <div class="skill-group">
+            <h3 class="card-label mono">{g.group}</h3>
+            <ul class="tag-list">
+              {g.items.map((s) => (
+                <li class="tag">{s}</li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section container">
+    <div class="contact card" data-reveal data-glow>
+      <p class="kicker mono"><span>05</span> Contact</p>
+      <h2 class="display contact-title">Let’s build something.</h2>
+      <p class="lead">
+        I’m looking for Werkstudent, internship and graduate roles in software, data and embedded engineering in
+        Germany and Europe. The fastest way to reach me is email.
+      </p>
+      <div class="contact-actions">
+        <a class="btn btn-primary btn-large" href={`mailto:${profile.email}`}>
+          <Icon name="mail" size={18} />
+          {profile.email}
+        </a>
+        <button class="btn btn-ghost btn-large copy-btn" type="button" data-copy={profile.email}>
+          <span class="copy-idle"><Icon name="copy" size={17} /> Copy</span>
+          <span class="copy-done"><Icon name="check" size={17} /> Copied</span>
+        </button>
+      </div>
+      <ul class="contact-links">
+        <li><a href={links.linkedin} target="_blank" rel="noopener noreferrer"><Icon name="linkedin" /> LinkedIn</a></li>
+        <li><a href={links.github} target="_blank" rel="noopener noreferrer"><Icon name="github" /> GitHub</a></li>
+        <li><a href={links.leetcode} target="_blank" rel="noopener noreferrer"><Icon name="code" /> LeetCode</a></li>
+        <li><a href={links.hackerrank} target="_blank" rel="noopener noreferrer"><Icon name="terminal" /> HackerRank</a></li>
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Project filter
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const cards = document.querySelectorAll<HTMLElement>('[data-project-grid] [data-category]');
+  buttons.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.filter!;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      cards.forEach((c) => {
+        const show = f === 'All' || c.dataset.category === f;
+        c.hidden = !show;
+        if (show) c.classList.add('is-visible');
+      });
+    }),
+  );
+</script>

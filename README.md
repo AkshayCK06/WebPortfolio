@@ -1,18 +1,46 @@
-# Akshay Kashyap Portfolio
+# Akshay Kashyap · Portfolio & Blog
 
-Static portfolio website built with HTML, CSS, and vanilla JavaScript.
+Personal site with a portfolio and a blog, built with [Astro](https://astro.build). It deploys to GitHub Pages automatically on every push to `main`.
 
-The site is positioned around software engineering, embedded systems, AI/ML, data analytics, and intelligent systems engineering opportunities in Germany and Europe.
+## Run locally
 
-## Files
-- `index.html`: Main portfolio content
-- `style.css`: Visual system, responsive layout, and theme styles
-- `script.js`: Smooth scrolling, animations, theme toggle, and contact form handling
-- `assets/`: Profile image and resume PDF
+```bash
+npm install
+npm run dev        # http://localhost:4321/WebPortfolio/
+npm run build      # production build into dist/
+```
 
-## Run Locally
-Open `index.html` directly in a browser, or use a local static server.
+## Edit the portfolio
 
-## Notes
-- The contact form currently uses `mailto:` for lightweight direct contact.
-- Project GitHub/demo links can be replaced with project-specific URLs when published.
+All home-page content (experience, projects, skills, education, links) is in **`src/data/site.ts`**. Edit that file; you don't need to touch HTML.
+
+## Write and publish a blog post
+
+1. `npm run new-post -- "My post title"` creates `src/content/blog/my-post-title.md` as a draft.
+2. Write in Markdown. `npm run dev` shows drafts locally.
+3. When it's ready, set `draft: false`, then commit and push to `main`.
+4. About a minute later it is live at `/blog/my-post-title/`, with its own LinkedIn preview image, and it appears in the RSS feed.
+
+You can also write a post entirely on GitHub.com: open `src/content/blog/`, choose **Add file → Create new file**, paste the frontmatter from an existing post, and commit.
+
+### Sharing on LinkedIn
+Paste the post URL into your LinkedIn post. LinkedIn reads the title, description and the generated image (`/og/<slug>.png`). To refresh a preview LinkedIn has cached, use the [Post Inspector](https://www.linkedin.com/post-inspector/).
+
+## Deployment (one-time setup)
+
+GitHub repo → **Settings → Pages → Build and deployment → Source: GitHub Actions**. The workflow is in `.github/workflows/deploy.yml`.
+
+### Custom domain (recommended)
+Buy a domain, add it under Settings → Pages, then in `deploy.yml` set `SITE_URL=https://your-domain` and `BASE_PATH=/`.
+
+## Analytics
+Set `goatcounterCode` in `src/data/site.ts` after creating a free account at goatcounter.com. It is cookie-free, so you don't need a cookie banner.
+
+## Structure
+```
+src/data/site.ts           all portfolio content
+src/content/blog/*.md      blog posts
+src/pages/                 home, blog list, post pages, RSS, OG images
+src/styles/global.css      design tokens and styles
+legacy/                    the previous single-page site, for reference
+```
