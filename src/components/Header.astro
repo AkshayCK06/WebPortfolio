@@ -1,0 +1,109 @@
+---
+import Icon from './Icon.astro';
+import { profile } from '../data/site';
+import { url } from '../lib/url';
+
+const onBlog = Astro.url.pathname.startsWith(url('blog'));
+const nav = [
+  { href: url('#work'), label: 'Work', section: 'work' },
+  { href: url('#projects'), label: 'Projects', section: 'projects' },
+  { href: url('blog/'), label: 'Writing', current: onBlog },
+  { href: url('#about'), label: 'About', section: 'about' },
+];
+---
+
+<header class="site-header" data-header>
+  <div class="container header-inner">
+    <a href={url()} class="brand" aria-label={`${profile.name}, home`}>
+      <span class="brand-mark">{profile.initials}</span>
+      <span class="brand-name">{profile.name}</span>
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      <ul class="nav-list" id="nav-list">
+        {
+          nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                data-section={item.section}
+                aria-current={item.current ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+        <li class="nav-cta-item">
+          <a href={url('#contact')} class="btn btn-small btn-primary">Contact</a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle dark mode">
+        <Icon name="moon" class="only-light" />
+        <Icon name="sun" class="only-dark" />
+      </button>
+      <button
+        class="icon-btn menu-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="nav-list"
+        aria-label="Open menu"
+        data-menu-toggle
+      >
+        <Icon name="menu" class="when-closed" />
+        <Icon name="close" class="when-open" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]')!;
+
+  // Theme toggle
+  document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem('theme', next);
+  });
+
+  // Mobile menu
+  const menuBtn = document.querySelector<HTMLButtonElement>('[data-menu-toggle]')!;
+  const setMenu = (open: boolean) => {
+    header.classList.toggle('menu-open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.body.classList.toggle('no-scroll', open);
+  };
+  menuBtn.addEventListener('click', () => setMenu(!header.classList.contains('menu-open')));
+  header.querySelectorAll('.nav a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', (e) => e.key === 'Escape' && setMenu(false));
+
+  // Border under the header once the page scrolls
+  const onScroll = () => header.classList.toggle('is-scrolled', scrollY > 8);
+  onScroll();
+  addEventListener('scroll', onScroll, { passive: true });
+
+  // Highlight the nav link of the section in view
+  const links = new Map<string, HTMLAnchorElement>();
+  header.querySelectorAll<HTMLAnchorElement>('a[data-section]').forEach((a) => links.set(a.dataset.section!, a));
+  const sections = [...links.keys()].map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+  if (sections.length) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          const link = links.get(e.target.id);
+          if (e.isIntersecting) {
+            links.forEach((l) => l.removeAttribute('aria-current'));
+            link?.setAttribute('aria-current', 'true');
+          }
+        }
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    sections.forEach((s) => io.observe(s));
+  }
+</script>
