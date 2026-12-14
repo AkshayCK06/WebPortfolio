@@ -724,7 +724,7 @@ kbd {
   display: grid;
   align-items: center;
   padding-top: 120px;
-  padding-bottom: 80px;
+  padding-bottom: 120px;
   isolation: isolate;
 }
 
@@ -788,13 +788,27 @@ kbd {
   }
 }
 
-.hero h1 {
-  font-size: clamp(2.6rem, 5.6vw, 5.2rem);
-  margin-bottom: 1.6rem;
+.hero-hello {
+  color: var(--amber);
+  font-size: 0.95rem;
+  margin-bottom: 0.6rem;
 }
 
-.hero h1 .line {
-  display: block;
+.hero-name {
+  font-size: clamp(3.2rem, 7vw, 6rem);
+  line-height: 0.95;
+  margin-bottom: 1.25rem;
+  background: linear-gradient(180deg, var(--text) 30%, color-mix(in srgb, var(--text) 55%, transparent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-tagline {
+  font-size: clamp(1.6rem, 3.3vw, 2.7rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  margin-bottom: 1.5rem;
 }
 
 .rotator {
@@ -823,6 +837,10 @@ kbd {
   transition: opacity 0.5s ease 0.34s, transform 0.7s var(--ease) 0.34s, filter 0.5s ease 0.34s;
 }
 
+.hero-grid.no-portrait {
+  grid-template-columns: 1fr;
+}
+
 .hero-cta {
   display: flex;
   flex-wrap: wrap;
@@ -830,31 +848,24 @@ kbd {
   margin-top: 2.25rem;
 }
 
-.terminal {
-  margin-top: 2rem;
-  display: inline-flex;
+.currently {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.6rem;
-  color: var(--muted);
+  margin-top: 1.5rem;
+  color: var(--text-2);
 }
 
-.terminal .prompt {
+.currently-label {
+  padding: 0.3rem 0.55rem;
+  border-radius: 6px;
+  background: var(--glow-cyan);
   color: var(--cyan);
-}
-
-.caret {
-  display: inline-block;
-  width: 8px;
-  height: 1.05em;
-  background: var(--amber);
-  vertical-align: text-bottom;
-  animation: blink 1.1s steps(1) infinite;
-}
-
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.7rem;
+  font-weight: 600;
 }
 
 /* Portrait card with tilt */
