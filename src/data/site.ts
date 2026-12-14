@@ -2,6 +2,8 @@
 
 export const profile = {
   name: 'Akshay Kashyap',
+  // Shown as the big headline on the home page.
+  fullName: 'Akshay Chandrashekar Kashyap',
   initials: 'AK',
   role: 'Software Engineer',
   tagline: 'Backend engineer, now building with data and embedded AI.',

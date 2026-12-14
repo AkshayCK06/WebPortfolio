@@ -796,7 +796,8 @@ kbd {
 
 .hero-name {
   padding-bottom: 0.08em; /* keeps the descenders (y, p) inside the gradient */
-  font-size: clamp(3.2rem, 7vw, 6rem);
+  font-size: clamp(2.2rem, 9.5vw, 6rem);
+  overflow-wrap: break-word;
   line-height: 0.95;
   margin-bottom: 1.25rem;
   background: var(--grad);
