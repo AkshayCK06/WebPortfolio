@@ -15,7 +15,7 @@ const items: Item[] = [
   ...posts.slice(0, 6).map((p) => ({ group: 'Posts', label: p.data.title, href: url(`blog/${p.id}/`), icon: 'file' as const })),
   ...projects.map((p) => ({ group: 'Projects', label: p.title, href: url('#projects'), hint: p.category, icon: 'code' as const })),
   { group: 'Actions', label: 'Copy email address', action: 'copy-email', icon: 'copy', hint: profile.email },
-  { group: 'Actions', label: 'Download résumé', href: url(profile.resume), icon: 'download' },
+  { group: 'Actions', label: 'Download resume', href: url(profile.resume), icon: 'download' },
   { group: 'Actions', label: 'Toggle light / dark', action: 'theme', icon: 'sun' },
   { group: 'Links', label: 'LinkedIn', href: links.linkedin, icon: 'linkedin', external: true },
   { group: 'Links', label: 'GitHub', href: links.github, icon: 'github', external: true },

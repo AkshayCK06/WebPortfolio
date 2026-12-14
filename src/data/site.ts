@@ -14,6 +14,9 @@ export const profile = {
   languages: 'English C1 · German A2 (learning)',
 };
 
+// Show the portrait in the hero? To change the photo, replace src/assets/portrait.png (any size, ideally portrait 4:5).
+export const showPortrait = true;
+
 export const links = {
   github: 'https://github.com/AkshayCK06',
   linkedin: 'https://www.linkedin.com/in/akshay-c-kashyap/',
