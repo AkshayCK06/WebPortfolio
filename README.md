@@ -6,7 +6,7 @@ Personal site with a portfolio and a blog, built with [Astro](https://astro.buil
 
 ```bash
 npm install
-npm run dev        # http://localhost:4321/WebPortfolio/
+npm run dev        # http://localhost:4321/
 npm run build      # production build into dist/
 ```
 
